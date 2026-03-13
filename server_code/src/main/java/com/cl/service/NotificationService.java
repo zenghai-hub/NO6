@@ -87,6 +87,14 @@ public class NotificationService {
      * 1. 新增reminderType参数，标记通知类型（预约成功/24小时提醒/2小时提醒）
      * 2. 补充管理员处理相关字段（供后台查看/处理）
      */
+    /**
+     * 空白提交
+     * @param yuyue
+     * @param tongzhibianhao
+     * @param tongzhineirong
+     * @param qudao
+     * @param reminderType
+     */
     private void createNotificationRecord(YishengyuyueEntity yuyue, String tongzhibianhao,
                                           String tongzhineirong, String qudao, String reminderType) {
         TongzhijiluEntity record = new TongzhijiluEntity();
