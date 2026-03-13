@@ -25,9 +25,9 @@ public class TongzhijiluEntity<T> implements Serializable {
     private static final long serialVersionUID = 1L;
 
     public TongzhijiluEntity() {
-        
+
     }
-    
+
     public TongzhijiluEntity(T t) {
         try {
             BeanUtils.copyProperties(this, t);
@@ -35,52 +35,77 @@ public class TongzhijiluEntity<T> implements Serializable {
             e.printStackTrace();
         }
     }
-    
+
     @TableId(type = IdType.AUTO)
     private Long id;
-    
+
     private String tongzhibianhao;
-    
+
     private String yuyuebianhao;
-    
+
     private String yishengzhanghao;
-    
+
     private String dianhua;
-    
+
     private String zhanghao;
-    
+
     private String shouji;
-    
+
     @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat
     private Date jiuzhenshijian;
-    
+
     private String tongzhineirong;
-    
+
     private String fasongqudao;
-    
+
     private String fasongzhuangtai;
-    
+
     private String shibaoyuanyin;
-    
+
     private Integer chongshicishu;
-    
+
     private Integer zuidachongshi;
-    
+
     @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat
     private Date xiacichongshishijian;
-    
+
     @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat
     private Date fasongshijian;
-    
+
     private String beizhu;
 
     @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat
     private Date addtime;
 
+    // ------------------- 新增管理员处理相关字段 -------------------
+    /**
+     * 处理状态：未处理/需处理/已处理/忽略
+     */
+    private String handleStatus;
+
+    /**
+     * 处理人账号（管理员账号）
+     */
+    private String handleUser;
+
+    /**
+     * 处理时间
+     */
+    @JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+    @DateTimeFormat
+    private Date handleTime;
+
+    /**
+     * 处理备注（管理员填写）
+     */
+    private String handleRemark;
+
+    // ------------------- getter/setter 方法 -------------------
+    // 原有字段的getter/setter（保持不变）
     public Date getAddtime() {
         return addtime;
     }
@@ -90,7 +115,6 @@ public class TongzhijiluEntity<T> implements Serializable {
     public Long getId() {
         return id;
     }
-
     public void setId(Long id) {
         this.id = id;
     }
@@ -189,5 +213,31 @@ public class TongzhijiluEntity<T> implements Serializable {
     }
     public void setBeizhu(String beizhu) {
         this.beizhu = beizhu;
+    }
+
+    // 新增字段的getter/setter
+    public String getHandleStatus() {
+        return handleStatus;
+    }
+    public void setHandleStatus(String handleStatus) {
+        this.handleStatus = handleStatus;
+    }
+    public String getHandleUser() {
+        return handleUser;
+    }
+    public void setHandleUser(String handleUser) {
+        this.handleUser = handleUser;
+    }
+    public Date getHandleTime() {
+        return handleTime;
+    }
+    public void setHandleTime(Date handleTime) {
+        this.handleTime = handleTime;
+    }
+    public String getHandleRemark() {
+        return handleRemark;
+    }
+    public void setHandleRemark(String handleRemark) {
+        this.handleRemark = handleRemark;
     }
 }
