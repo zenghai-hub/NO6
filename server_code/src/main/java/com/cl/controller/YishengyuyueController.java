@@ -153,7 +153,7 @@ public class YishengyuyueController {
     public R save(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
         yishengyuyueService.insert(yishengyuyue);
-        notificationService.sendAllReminders(yishengyuyue);
+        notificationService.sendAllReminders(yishengyuyue,null);
         return R.ok();
     }
     
@@ -165,7 +165,7 @@ public class YishengyuyueController {
     public R add(@RequestBody YishengyuyueEntity yishengyuyue, HttpServletRequest request){
     	//ValidatorUtils.validateEntity(yishengyuyue);
         yishengyuyueService.insert(yishengyuyue);
-        notificationService.sendAllReminders(yishengyuyue);
+        notificationService.sendAllReminders(yishengyuyue,null);
         return R.ok();
     }
 
@@ -197,7 +197,7 @@ public class YishengyuyueController {
             yishengyuyue.setShhf(shhf);
             list.add(yishengyuyue);
             if("是".equals(sfsh)) {
-                notificationService.sendAllReminders(yishengyuyue);
+                notificationService.sendAllReminders(yishengyuyue,null);
             }
         }
         yishengyuyueService.updateBatchById(list);
